@@ -454,6 +454,8 @@ describe("product-matcher", () => {
       ["Pulpa de Pernil 1kg", 8.99],
       ["Salsa de Tomate Boloñesa Olé 200 Gr", 1.47],
       ["Pechuga Cocida de Pollo Light Punta de Monte 800 Gr", 5.61],
+      ["Colador de pasta plasti home 935", 1.07],
+      ["Colador de pasta premium alf 2125", 2.29],
     ];
 
     for (const [title, price] of rejectCases) {

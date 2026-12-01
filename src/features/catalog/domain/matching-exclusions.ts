@@ -43,6 +43,7 @@ export const NON_FOOD_EXCLUDED_TOKENS = [
   "esponja",
   "escoba",
   "coleto",
+  "colador",
   "insecticida",
   "crema dental",
   "pasta dental",
