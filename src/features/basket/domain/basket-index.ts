@@ -118,7 +118,7 @@ export function filterObservationsByRegion(
   region: string
 ): BasketObservationInput[] {
   if (!region || region === "all") return observations;
-  const normalized = region.trim().toLowerCase();
+  const normalized = region.trim().toLowerCase().replace(/-/g, " ");
   return observations.filter((obs) =>
     obs.region.toLowerCase().includes(normalized)
   );

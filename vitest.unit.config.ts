@@ -26,6 +26,7 @@ export default defineConfig({
       "tests/unit/ingest-retailer-prices.test.ts",
       "tests/unit/basket-index.test.ts",
       "tests/unit/dispersion-outliers.test.ts",
+      "tests/unit/optimize-shopping-list.test.ts",
       "tests/unit/arbiter-policy.test.ts",
       "tests/unit/gemini-arbiter-client.test.ts",
       "tests/unit/run-arbitration-cycle.test.ts",
