@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T20:48:00.000Z",
+  "title": "Design System: Harpy Radar",
+  "extensions": {
+    "colorMeta": {
+      "graphite-ground": {
+        "role": "neutral",
+        "displayName": "Graphite Ground",
+        "canonical": "oklch(17% 0.006 245)",
+        "tonalRamp": ["#08090a", "#0e1012", "#14171a", "#1d2127", "#2e343d", "#4c5563", "#848e9b", "#cfd5dd"]
+      },
+      "graphite-panel": {
+        "role": "neutral",
+        "displayName": "Graphite Panel",
+        "canonical": "oklch(20.5% 0.008 245)",
+        "tonalRamp": ["#0b0d0f", "#14171a", "#1a1e23", "#262b31", "#373f49", "#5c6673", "#a1aab5", "#edf0f4"]
+      },
+      "graphite-elevated": {
+        "role": "neutral",
+        "displayName": "Graphite Elevated",
+        "canonical": "oklch(23.5% 0.009 245)",
+        "tonalRamp": ["#101215", "#1a1e23", "#232830", "#323943", "#495260", "#6f7a8a", "#adb6c2", "#edf0f4"]
+      },
+      "graphite-inset": {
+        "role": "neutral",
+        "displayName": "Graphite Inset",
+        "canonical": "oklch(18.5% 0.007 245)",
+        "tonalRamp": ["#090b0d", "#111316", "#181b20", "#242930", "#363d47", "#5a6370", "#959fad", "#dce2ea"]
+      },
+      "seam-hairline": {
+        "role": "neutral",
+        "displayName": "Structural Seam",
+        "canonical": "oklch(28.5% 0.012 248)",
+        "tonalRamp": ["#14171a", "#1d2127", "#262b31", "#373f49", "#4f5966", "#737f8f", "#a6b0bd", "#dfe4eb"]
+      },
+      "ink-primary": {
+        "role": "neutral",
+        "displayName": "Primary Chalk Ink",
+        "canonical": "oklch(95.2% 0.007 250)",
+        "tonalRamp": ["#20242a", "#3a414b", "#5c6573", "#848e9b", "#a1aab5", "#c4cbd4", "#edf0f4", "#f8fafc"]
+      },
+      "accent-best": {
+        "role": "primary",
+        "displayName": "Savings Emerald",
+        "canonical": "oklch(77.3% 0.153 163)",
+        "tonalRamp": ["#06281c", "#0b4732", "#106e4d", "#169c6d", "#24c089", "#34d399", "#6ee7b7", "#d1fae5"]
+      },
+      "accent-warn": {
+        "role": "primary",
+        "displayName": "Parallel Amber",
+        "canonical": "oklch(76.9% 0.165 70)",
+        "tonalRamp": ["#2e1c04", "#543507", "#85540a", "#ba760d", "#f59e0b", "#fbbf24", "#fcd34d", "#fef3c7"]
+      },
+      "accent-danger": {
+        "role": "tertiary",
+        "displayName": "Outlier Crimson",
+        "canonical": "oklch(71.1% 0.165 22)",
+        "tonalRamp": ["#331010", "#5e1a1a", "#8f2626", "#c53636", "#ef4444", "#f87171", "#fca5a5", "#fee2e2"]
+      },
+      "accent-info": {
+        "role": "secondary",
+        "displayName": "Reference Steel Blue",
+        "canonical": "oklch(71.4% 0.143 255)",
+        "tonalRamp": ["#0f1f3a", "#1a3766", "#275399", "#3872cc", "#4f8ef2", "#60a5fa", "#93c5fd", "#dbeafe"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display Heading", "purpose": "Primary application and product page h1 titles." },
+      "headline": { "displayName": "KPI Headline", "purpose": "Optimal monthly basket figure and headline metrics." },
+      "title": { "displayName": "Section Title", "purpose": "Chart headings, digest headlines, and mobile product titles." },
+      "body": { "displayName": "Body & Table Cell", "purpose": "Product names, chain labels, and explanatory copy." },
+      "label": { "displayName": "Micro Mono Label", "purpose": "Uppercase table headers, FX labels, and unit tags." }
+    },
+    "shadows": [
+      { "name": "flat-hairline", "value": "none", "purpose": "All surfaces remain flat; depth is conveyed by 1px seams (#262b31) and tonal stepping." }
+    ],
+    "motion": [
+      { "name": "color-shift", "value": "150ms cubic-bezier(0.2, 0, 0, 1)", "purpose": "Fast hover and focus border/background feedback on interactive controls." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Compare Action Button",
+      "kind": "button",
+      "refersTo": "button-compare",
+      "description": "Sharp 1px-bordered row action linking to the product comparison view.",
+      "html": "<button class=\"ds-btn-compare\" type=\"button\">Comparar <svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M7 17L17 7M7 7h10v10\"/></svg></button>",
+      "css": ".ds-btn-compare { display: inline-flex; align-items: center; gap: 4px; background: #111316; color: #edf0f4; border: 1px solid #373f49; padding: 6px 10px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; cursor: pointer; transition: border-color 150ms, color 150ms; } .ds-btn-compare:hover { border-color: #34d399; color: #34d399; } .ds-btn-compare:focus-visible { outline: 2px solid #34d399; outline-offset: 2px; }"
+    },
+    {
+      "name": "Segmented Currency Toggle",
+      "kind": "nav",
+      "refersTo": "tab-active",
+      "description": "Seamed segmented selector switching USD BCV, VES, and Parallel display modes.",
+      "html": "<div class=\"ds-seg-group\"><button class=\"ds-seg-btn ds-seg-active\" type=\"button\">USD (BCV)</button><button class=\"ds-seg-btn\" type=\"button\">VES (Bs.)</button><button class=\"ds-seg-btn\" type=\"button\">USD (Paralelo)</button></div>",
+      "css": ".ds-seg-group { display: inline-flex; border: 1px solid #262b31; background: #14171a; } .ds-seg-btn { background: transparent; color: #848e9b; border: 0; border-right: 1px solid #262b31; padding: 6px 10px; font-family: 'JetBrains Mono', monospace; font-size: 11px; cursor: pointer; transition: color 150ms, background 150ms; } .ds-seg-btn:last-child { border-right: 0; } .ds-seg-btn:hover { color: #edf0f4; } .ds-seg-btn.ds-seg-active { background: #1a1e23; color: #34d399; font-weight: 600; } .ds-seg-btn:focus-visible { outline: 2px solid #34d399; outline-offset: -2px; }"
+    },
+    {
+      "name": "Product Search Input",
+      "kind": "input",
+      "refersTo": "input-search",
+      "description": "Rectilinear graphite search input with emerald caret and focus border.",
+      "html": "<div class=\"ds-search-wrap\"><svg class=\"ds-search-ico\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/></svg><input class=\"ds-input-search\" type=\"search\" placeholder=\"Buscar producto...\" /></div>",
+      "css": ".ds-search-wrap { position: relative; display: inline-block; width: 256px; } .ds-search-ico { position: absolute; left: 10px; top: 9px; color: #848e9b; pointer-events: none; } .ds-input-search { width: 100%; height: 32px; background: #14171a; color: #edf0f4; caret-color: #34d399; border: 1px solid #262b31; padding: 6px 12px 6px 32px; font-family: 'Manrope', sans-serif; font-size: 12px; } .ds-input-search::placeholder { color: #848e9b; } .ds-input-search:focus { outline: none; border-color: #34d399; }"
+    },
+    {
+      "name": "Category & Status Chip",
+      "kind": "chip",
+      "refersTo": "chip-category",
+      "description": "Zero-radius mono tag used for product categories and savings/outlier badges.",
+      "html": "<div style=\"display:flex;gap:8px;align-items:center;\"><span class=\"ds-chip\">Despensa</span><span class=\"ds-chip ds-chip-best\">Mejor precio</span><span class=\"ds-chip ds-chip-warn\">Atípico alto</span></div>",
+      "css": ".ds-chip { display: inline-block; background: #111316; color: #a1aab5; border: 1px solid #262b31; padding: 2px 8px; font-family: 'JetBrains Mono', monospace; font-size: 11px; } .ds-chip-best { background: rgba(52,211,153,0.08); border-color: rgba(52,211,153,0.35); color: #34d399; font-weight: 600; } .ds-chip-warn { background: #1b160f; border-color: rgba(245,158,11,0.4); color: #fcd34d; }"
+    },
+    {
+      "name": "Precision Dispersion Meter",
+      "kind": "custom",
+      "refersTo": "panel-surface",
+      "description": "Inline 56px dispersion bar paired with tabular spread percentage and outlier note.",
+      "html": "<div class=\"ds-disp\"><div class=\"ds-disp-row\"><div class=\"ds-disp-track\"><div class=\"ds-disp-fill\"></div></div><span class=\"ds-disp-pct\">+62.08%</span></div><span class=\"ds-disp-sub\">Bruta +196.68% · 1 atípico</span></div>",
+      "css": ".ds-disp { display: inline-flex; flex-direction: column; align-items: flex-end; gap: 3px; font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; } .ds-disp-row { display: flex; align-items: center; gap: 8px; } .ds-disp-track { width: 56px; height: 6px; background: #262b31; overflow: hidden; } .ds-disp-fill { width: 62%; height: 100%; background: #f59e0b; } .ds-disp-pct { font-size: 12px; font-weight: 600; color: #fcd34d; } .ds-disp-sub { font-size: 10px; color: #f59e0b; }"
+    },
+    {
+      "name": "FX Reference Cell",
+      "kind": "card",
+      "refersTo": "panel-surface",
+      "description": "Seamed exchange-rate cell inside the 4-cell header FX rail.",
+      "html": "<div class=\"ds-fx-cell\"><div class=\"ds-fx-lbl\">BCV USD</div><div class=\"ds-fx-val\">Bs. 934,30</div><div class=\"ds-fx-sub\">2026-12-03</div></div>",
+      "css": ".ds-fx-cell { background: #14171a; border: 1px solid #262b31; padding: 8px 14px; font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; } .ds-fx-lbl { font-size: 10px; font-weight: 600; letter-spacing: 0.08em; color: #848e9b; text-transform: uppercase; } .ds-fx-val { margin-top: 2px; font-size: 16px; font-weight: 700; color: #34d399; } .ds-fx-sub { font-size: 10px; color: #848e9b; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "La Consola Grafito de Precisión",
+    "overview": "Harpy Radar treats grocery and basic-basket comparison in Venezuela as an unvarnished analytical instrument rather than a generic SaaS dashboard. Every surface sits flush inside a unified matte graphite frame divided strictly by 1px hairline seams, eliminating floating rounded cards, decorative glows, and blue-tinted dark gradients.\n\nColor appears solely to carry verifiable economic meaning—identifying the lowest unit price, flagging parallel-market exchange divergence, or exposing outlier retail markups—so shoppers scanning on a bright phone in a supermarket aisle or comparing tables at home read truth at a glance.",
+    "keyCharacteristics": [
+      "Flush, full-bleed 1px hairline-seamed workspace (1600px max frame) with zero floating card shadows.",
+      "Neutral matte graphite hierarchy (#0e1012 ground, #111316 inset rails, #14171a working panels, #1a1e23 active surfaces).",
+      "Strict separation between prose clarity (Manrope) and tabular measurement (JetBrains Mono with tabular-nums).",
+      "Syntax-derived semantic accents reserved exclusively for data and operational state.",
+      "Dual-density responsiveness: sortable hairline tables on desktop and one-handed in-aisle rows on mobile."
+    ],
+    "rules": [
+      {
+        "name": "The State-Only Accent Rule",
+        "body": "Chromatic accents never appear as ambient decoration, gradients, or brand wallpaper; if an element does not signal savings, warning, outlier status, or active selection, it stays neutral graphite.",
+        "section": "colors"
+      },
+      {
+        "name": "The Warm-Surface Ink Rule",
+        "body": "Text sitting on #1b160f (warn-tint) uses warm-tinted parchment (#e5d5bc) or #fcd34d rather than cool slate gray so warning seams stay cohesive and readable.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Truth Rule",
+        "body": "Every currency amount, exchange rate, percentage spread, and unit denominator uses JetBrains Mono with tabular-nums so numbers align vertically down every table column.",
+        "section": "typography"
+      },
+      {
+        "name": "The No-Eyebrow Rule",
+        "body": "Never stack small uppercase kicker badges above headings; headings and inline metadata carry their own hierarchy without decorative eyebrows.",
+        "section": "typography"
+      },
+      {
+        "name": "The 1px Seam Rule",
+        "body": "Divide adjacent panels, FX cells, table rows, and expanded digest grids with 1px structural borders (#262b31 or #1d2127), never nested rounded cards or shadow elevation.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep every panel, KPI cell, and filter group flush inside 1px seams (#262b31) per The 1px Seam Rule.",
+      "Do render all prices, rates, percentages, and denominators in JetBrains Mono with tabular-nums.",
+      "Do provide dedicated vertical mobile views (< 768px) that keep store names and \"Disponible\" / \"Agotado\" separated cleanly without mid-word clipping.",
+      "Do isolate operational health controls (Operatividad) away from primary shopping tasks."
+    ],
+    "donts": [
+      "Don't introduce floating rounded-xl cards, drop shadows, or slate-950 blue-tinted dark surfaces.",
+      "Don't stack uppercase eyebrows above headings or place decorative Sparkles icons in data alerts.",
+      "Don't use chromatic accents (#34d399, #f59e0b, #f87171, #60a5fa) for non-state decoration.",
+      "Don't expose internal source identifiers (bcv_official) or animate Recharts lines in ways that freeze partial strokes during captures."
+    ]
+  }
+}

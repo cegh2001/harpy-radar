@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
-import { Search } from "lucide-react";
+import { Search, X } from "lucide-react";
 import type { BasketCategory } from "@/features/catalog/domain/canonical-basket";
 import type { DashboardSnapshot } from "../application/get-dashboard-snapshot";
 import {
@@ -24,7 +24,7 @@ interface DashboardClientShellProps {
 }
 
 const REGIONS = [
-  { id: "all", label: "Todas las regiones" },
+  { id: "all", label: "Todas" },
   { id: "La Guaira", label: "La Guaira" },
   { id: "Caracas", label: "Caracas" },
 ];
@@ -54,6 +54,12 @@ export function DashboardClientShell({ snapshot }: DashboardClientShellProps) {
       nextTab
     );
     window.history.pushState(null, "", nextUrl);
+  }
+
+  function handleResetFilters() {
+    setRegionFilter("all");
+    setCategoryFilter("all");
+    setSearchQuery("");
   }
 
   const filteredProducts = useMemo(() => {
@@ -128,9 +134,13 @@ export function DashboardClientShell({ snapshot }: DashboardClientShellProps) {
       !hb.isExecuting &&
       (hb.lastCycleStatus === "partial" || hb.lastCycleStatus === "failed")
   );
+  const hasActiveFilters =
+    regionFilter !== "all" ||
+    categoryFilter !== "all" ||
+    searchQuery.trim().length > 0;
 
   return (
-    <main className="mx-auto max-w-[1600px] space-y-4 px-4 py-4 sm:px-6 lg:px-8">
+    <main className="bg-[var(--bg-panel)]">
       <BasketKpiGrid basket={snapshot.basket} retailers={snapshot.retailers} />
 
       <DashboardTabs
@@ -148,7 +158,7 @@ export function DashboardClientShell({ snapshot }: DashboardClientShellProps) {
         id={`panel-${activeTab}`}
         aria-labelledby={`tab-${activeTab}`}
         tabIndex={0}
-        className="space-y-4 focus:outline-none"
+        className="focus:outline-none"
       >
         {activeTab === "products" && (
           <>
@@ -156,28 +166,59 @@ export function DashboardClientShell({ snapshot }: DashboardClientShellProps) {
               <AnomalyDigestPanel digest={snapshot.anomalyDigest} />
             )}
 
-            <div className="flex flex-col gap-3 rounded-xl border border-slate-800 bg-slate-900/60 p-3.5 lg:flex-row lg:items-center lg:justify-between">
-              <div className="flex flex-wrap items-center gap-2">
-                {REGIONS.map((region) => (
+            <div className="flex flex-col gap-2.5 border-b border-[var(--seam)] bg-[var(--bg-inset)] px-4 py-2.5 sm:px-6 sm:py-3 lg:flex-row lg:items-center lg:justify-between">
+              <div className="relative lg:order-2">
+                <Search
+                  aria-hidden="true"
+                  className="pointer-events-none absolute left-2.5 top-2.5 h-3.5 w-3.5 text-[var(--ink-muted)]"
+                />
+                <input
+                  type="search"
+                  aria-label="Buscar producto"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Buscar producto..."
+                  className="min-h-9 w-full border border-[var(--seam)] bg-[var(--bg-panel)] py-1.5 pl-8 pr-7 text-xs text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-best)] focus:outline-none sm:min-h-8 lg:w-64"
+                />
+                {searchQuery.length > 0 && (
                   <button
-                    key={region.id}
                     type="button"
-                    onClick={() => setRegionFilter(region.id)}
-                    className={
-                      regionFilter === region.id
-                        ? "rounded-lg bg-emerald-500/20 px-3 py-1.5 text-xs font-semibold text-emerald-300 ring-1 ring-emerald-500/40"
-                        : "rounded-lg bg-slate-800/80 px-3 py-1.5 text-xs font-medium text-slate-300 hover:bg-slate-800"
-                    }
+                    aria-label="Limpiar búsqueda"
+                    onClick={() => setSearchQuery("")}
+                    className="absolute right-2 top-2.5 text-[var(--ink-muted)] hover:text-[var(--ink-primary)] sm:top-2"
                   >
-                    {region.label}
+                    <X aria-hidden="true" className="h-3.5 w-3.5" />
                   </button>
-                ))}
+                )}
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2 lg:order-1">
+                <div
+                  role="group"
+                  aria-label="Filtrar por región"
+                  className="inline-flex border border-[var(--seam)] bg-[var(--bg-panel)]"
+                >
+                  {REGIONS.map((region) => (
+                    <button
+                      key={region.id}
+                      type="button"
+                      onClick={() => setRegionFilter(region.id)}
+                      className={
+                        regionFilter === region.id
+                          ? "border-r border-[var(--seam)] bg-[var(--bg-best-tint)] px-2.5 py-1.5 text-xs font-semibold text-[var(--accent-best)] last:border-r-0 sm:px-3"
+                          : "border-r border-[var(--seam)] px-2.5 py-1.5 text-xs font-medium text-[var(--ink-secondary)] transition-colors last:border-r-0 hover:bg-[var(--bg-elevated)] hover:text-[var(--ink-primary)] sm:px-3"
+                      }
+                    >
+                      {region.label}
+                    </button>
+                  ))}
+                </div>
 
                 <select
                   aria-label="Filtrar por categoría"
                   value={categoryFilter}
                   onChange={(e) => setCategoryFilter(e.target.value)}
-                  className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs text-slate-200 focus:border-emerald-500 focus:outline-none"
+                  className="min-h-8 flex-1 border border-[var(--seam)] bg-[var(--bg-panel)] px-2.5 py-1.5 text-xs font-medium text-[var(--ink-primary)] focus:border-[var(--accent-best)] focus:outline-none sm:flex-none sm:px-3"
                 >
                   <option value="all">Todas las categorías</option>
                   {(Object.keys(CATEGORY_LABELS) as BasketCategory[]).map(
@@ -190,23 +231,12 @@ export function DashboardClientShell({ snapshot }: DashboardClientShellProps) {
                 </select>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2.5">
-                <div className="relative">
-                  <Search
-                    aria-hidden="true"
-                    className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-slate-500"
-                  />
-                  <input
-                    type="search"
-                    aria-label="Buscar producto"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Buscar producto..."
-                    className="w-full rounded-lg border border-slate-700 bg-slate-950 py-1.5 pl-8 pr-3 text-xs text-slate-100 placeholder:text-slate-500 focus:border-emerald-500 focus:outline-none sm:w-64"
-                  />
-                </div>
-
-                <div className="inline-flex rounded-lg border border-slate-800 bg-slate-950 p-0.5">
+              <div className="flex items-center justify-between gap-2 lg:order-3">
+                <div
+                  role="group"
+                  aria-label="Moneda de visualización"
+                  className="inline-flex border border-[var(--seam)] bg-[var(--bg-panel)]"
+                >
                   {CURRENCY_MODES.map((mode) => (
                     <button
                       key={mode.id}
@@ -214,8 +244,8 @@ export function DashboardClientShell({ snapshot }: DashboardClientShellProps) {
                       onClick={() => setCurrencyMode(mode.id)}
                       className={
                         currencyMode === mode.id
-                          ? "rounded-md bg-slate-800 px-2.5 py-1 text-xs font-semibold text-emerald-300"
-                          : "rounded-md px-2.5 py-1 text-xs text-slate-400 hover:text-slate-200"
+                          ? "border-r border-[var(--seam)] bg-[var(--bg-elevated)] px-2 py-1.5 font-mono text-[11px] font-semibold text-[var(--accent-best)] last:border-r-0 sm:px-2.5"
+                          : "border-r border-[var(--seam)] px-2 py-1.5 font-mono text-[11px] text-[var(--ink-muted)] transition-colors last:border-r-0 hover:text-[var(--ink-primary)] sm:px-2.5"
                       }
                     >
                       {mode.label}
@@ -223,7 +253,7 @@ export function DashboardClientShell({ snapshot }: DashboardClientShellProps) {
                   ))}
                 </div>
 
-                <span className="rounded-md border border-slate-800 bg-slate-950/80 px-2.5 py-1 text-xs text-slate-400 tabular-nums">
+                <span className="border border-[var(--seam)] bg-[var(--bg-panel)] px-2.5 py-1.5 font-mono text-[11px] text-[var(--ink-secondary)] tabular-nums">
                   {filteredProducts.length} /{" "}
                   {snapshot.basket.totalProductsCount}
                 </span>
@@ -233,12 +263,14 @@ export function DashboardClientShell({ snapshot }: DashboardClientShellProps) {
             <ProductPriceTable
               products={filteredProducts}
               currencyMode={currencyMode}
+              hasActiveFilters={hasActiveFilters}
+              onResetFilters={handleResetFilters}
             />
           </>
         )}
 
         {activeTab === "charts" && (
-          <div className="grid grid-cols-1 gap-4 xl:grid-cols-12">
+          <div className="grid grid-cols-1 divide-y divide-[var(--seam)] xl:grid-cols-12 xl:divide-x xl:divide-y-0">
             <div className="xl:col-span-7">
               <BenchmarkComparisonChart
                 benchmarks={snapshot.benchmarks}

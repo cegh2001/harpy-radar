@@ -61,28 +61,40 @@ export default async function HomePage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100">
-      <DashboardHeader
-        rates={snapshot.rates}
-        generatedAt={snapshot.generatedAt}
-      />
+    <div className="min-h-screen bg-[var(--bg-ground)] text-[var(--ink-primary)]">
+      <div className="mx-auto min-h-screen max-w-[1600px] border-[var(--seam)] bg-[var(--bg-panel)] min-[1601px]:border-x">
+        <DashboardHeader
+          rates={snapshot.rates}
+          generatedAt={snapshot.generatedAt}
+        />
 
-      {!dbConnected && (
-        <div className="mx-auto mt-4 max-w-[1600px] px-4 sm:px-6 lg:px-8">
-          <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs text-amber-200">
+        {!dbConnected && (
+          <div
+            role="status"
+            className="border-b border-[var(--seam)] bg-[var(--bg-warn-tint)] px-4 py-3 text-xs text-[var(--accent-warn-soft)] sm:px-6"
+          >
             La base de datos está sin conexión o pendiente de migración; se
             muestra el catálogo canónico estático y las referencias
             institucionales. Inicia PostgreSQL con{" "}
-            <code>docker compose up -d postgres</code>, ejecuta{" "}
-            <code>pnpm db:migrate &amp;&amp; pnpm db:seed</code> y luego{" "}
-            <code>pnpm worker:once</code>.
+            <code className="font-mono text-[var(--ink-primary)]">
+              docker compose up -d postgres
+            </code>
+            , ejecuta{" "}
+            <code className="font-mono text-[var(--ink-primary)]">
+              pnpm db:migrate &amp;&amp; pnpm db:seed
+            </code>{" "}
+            y luego{" "}
+            <code className="font-mono text-[var(--ink-primary)]">
+              pnpm worker:once
+            </code>
+            .
           </div>
-        </div>
-      )}
+        )}
 
-      <Suspense fallback={null}>
-        <DashboardClientShell snapshot={snapshot} />
-      </Suspense>
+        <Suspense fallback={null}>
+          <DashboardClientShell snapshot={snapshot} />
+        </Suspense>
+      </div>
     </div>
   );
 }

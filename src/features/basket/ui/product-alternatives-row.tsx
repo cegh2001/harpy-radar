@@ -28,34 +28,38 @@ export function ProductAlternativesRow({
   displayUnitLabel,
 }: ProductAlternativesRowProps) {
   return (
-    <tr className="bg-slate-950/70">
-      <td colSpan={8} className="px-6 py-3">
-        <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
+    <tr className="bg-[var(--bg-inset)]">
+      <td colSpan={8} className="px-4 py-3 sm:px-6">
+        <div className="mb-2 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-[var(--ink-muted)]">
           Otras opciones comparables en {retailerName}
         </div>
-        <div className="divide-y divide-slate-800/60 rounded-lg border border-slate-800 bg-slate-900/50">
+        <div className="divide-y divide-[var(--seam-subtle)] border border-[var(--seam)] bg-[var(--bg-panel)]">
           {alternatives.map((alt) => (
             <div
               key={`${alt.externalSku ?? alt.rawTitle}-${alt.packageSize}`}
               className="flex flex-wrap items-center justify-between gap-3 px-3 py-2 text-xs"
             >
-              <div className="flex min-w-[220px] flex-1 items-center gap-1.5 text-slate-200">
+              <div className="flex min-w-[220px] flex-1 items-center gap-1.5 text-[var(--ink-primary)]">
                 <span>{alt.rawTitle}</span>
                 {alt.productUrl && (
                   <a
                     href={alt.productUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="text-slate-400 hover:text-emerald-300"
+                    className="text-[var(--ink-muted)] hover:text-[var(--accent-best)]"
                     aria-label={`Abrir ${alt.rawTitle} en ${retailerName}`}
                   >
-                    <ExternalLink className="h-3 w-3" />
+                    <ExternalLink aria-hidden="true" className="h-3 w-3" />
                   </a>
                 )}
               </div>
-              <div className="flex items-center gap-4 tabular-nums text-slate-300">
+              <div className="flex items-center gap-4 font-mono tabular-nums text-[var(--ink-secondary)]">
                 <span
-                  className={alt.inStock ? "text-emerald-400" : "text-rose-400"}
+                  className={
+                    alt.inStock
+                      ? "text-[var(--accent-best)]"
+                      : "text-[var(--accent-danger)]"
+                  }
                 >
                   {alt.inStock ? "Disponible" : "Agotado"}
                 </span>
@@ -70,7 +74,7 @@ export function ProductAlternativesRow({
                     currencyMode
                   )}
                 </span>
-                <span className="font-semibold text-slate-100">
+                <span className="font-semibold text-[var(--ink-primary)]">
                   {formatComparisonUnitValue(
                     alt.normalizedUnitPriceUsd,
                     alt.priceVes / alt.packageSize,
@@ -82,7 +86,7 @@ export function ProductAlternativesRow({
                   )}{" "}
                   / {displayUnitLabel ?? alt.packageUnit}
                 </span>
-                <span className="text-slate-500">
+                <span className="text-[var(--ink-muted)]">
                   {formatRelativeIso(alt.observedAt)}
                 </span>
               </div>

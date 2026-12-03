@@ -37,12 +37,14 @@ function CategoryTooltip({
   if (!datum) return null;
 
   return (
-    <div className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-slate-100 shadow-lg">
-      <div className="font-semibold text-slate-50">{datum.label}</div>
-      <div className="mt-1 text-emerald-300 tabular-nums">
+    <div className="border border-[var(--seam-strong)] bg-[var(--bg-panel)] px-3 py-2 text-xs text-[var(--ink-primary)]">
+      <div className="font-semibold text-[var(--ink-primary)]">
+        {datum.label}
+      </div>
+      <div className="mt-1 font-mono text-[var(--accent-best)] tabular-nums">
         {formatUsd(datum.monthlyUsdBcv)} / mes ({datum.sharePct.toFixed(1)}%)
       </div>
-      <div className="text-slate-400 tabular-nums">
+      <div className="font-mono text-[11px] text-[var(--ink-muted)] tabular-nums">
         Cobertura: {datum.coveredCount}/{datum.totalCount} productos
       </div>
     </div>
@@ -68,12 +70,12 @@ export function CategoryBreakdownChart({
     }));
 
   return (
-    <div className="flex h-full flex-col rounded-xl border border-slate-800 bg-slate-900/60 p-4">
-      <div className="mb-3">
-        <h2 className="text-sm font-semibold text-slate-100">
+    <div className="flex h-full flex-col bg-[var(--bg-panel)] p-5 sm:p-6">
+      <div className="mb-4">
+        <h2 className="text-sm font-semibold text-[var(--ink-primary)]">
           Peso Mensual por Categoría (USD BCV)
         </h2>
-        <p className="text-xs text-slate-400">
+        <p className="mt-1 max-w-[65ch] text-xs text-[var(--ink-secondary)]">
           Distribución del costo mensual estimado según la mejor oferta por
           producto en cada rubro.
         </p>
@@ -81,7 +83,7 @@ export function CategoryBreakdownChart({
 
       <div className="h-80 w-full">
         {data.length === 0 ? (
-          <div className="flex h-full items-center justify-center text-xs text-slate-500">
+          <div className="flex h-full items-center justify-center border border-dashed border-[var(--seam)] font-mono text-xs text-[var(--ink-muted)]">
             Aún no hay subtotales por categoría disponibles.
           </div>
         ) : (
@@ -91,29 +93,31 @@ export function CategoryBreakdownChart({
               layout="vertical"
               margin={{ top: 4, right: 20, left: 12, bottom: 4 }}
             >
-              <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
+              <CartesianGrid strokeDasharray="3 3" stroke="#22272e" />
               <XAxis
                 type="number"
-                stroke="#94a3b8"
-                fontSize={12}
+                stroke="#848e9b"
+                fontSize={11}
+                tickLine={false}
                 tickFormatter={(v) => `$${v}`}
               />
               <YAxis
                 type="category"
                 dataKey="label"
-                stroke="#94a3b8"
+                stroke="#848e9b"
                 fontSize={11}
+                tickLine={false}
                 width={118}
               />
               <Tooltip
-                cursor={{ fill: "rgba(30, 41, 59, 0.45)" }}
+                cursor={{ fill: "rgba(55, 63, 73, 0.28)" }}
                 content={<CategoryTooltip />}
               />
               <Bar
                 dataKey="monthlyUsdBcv"
                 name="Subtotal mensual (USD BCV)"
-                fill="#10b981"
-                radius={[0, 4, 4, 0]}
+                fill="#34d399"
+                radius={[0, 2, 2, 0]}
               />
             </BarChart>
           </ResponsiveContainer>

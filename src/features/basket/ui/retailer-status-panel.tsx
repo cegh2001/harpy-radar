@@ -44,36 +44,36 @@ export function RetailerStatusPanel({
       .sort((a, b) => b.localeCompare(a))[0] ?? null;
 
   return (
-    <div className="space-y-4">
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-3.5">
-          <div className="flex items-center justify-between text-xs font-medium uppercase tracking-wider text-slate-400">
+    <div className="bg-[var(--bg-panel)]">
+      <div className="grid grid-cols-1 divide-y divide-[var(--seam)] border-b border-[var(--seam)] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+        <div className="px-4 py-4 sm:px-6">
+          <div className="flex items-center justify-between font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-[var(--ink-muted)]">
             <span>Comercios Activos</span>
-            <Store className="h-4 w-4 text-emerald-400" />
+            <Store aria-hidden="true" className="h-3.5 w-3.5 text-[var(--accent-best)]" />
           </div>
-          <div className="mt-1.5 text-xl font-bold text-slate-50 tabular-nums">
+          <div className="mt-1.5 font-mono text-2xl font-bold text-[var(--ink-primary)] tabular-nums">
             {enabledRetailers.length} / {retailers.length}
           </div>
-          <div className="mt-1 text-xs text-slate-400">
+          <div className="mt-1 text-xs text-[var(--ink-secondary)]">
             {activeRegions.length > 0
               ? `Cobertura: ${activeRegions.join(", ")}`
               : "Sin comercios habilitados"}
           </div>
         </div>
 
-        <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-3.5">
-          <div className="flex items-center justify-between text-xs font-medium uppercase tracking-wider text-slate-400">
+        <div className="px-4 py-4 sm:px-6">
+          <div className="flex items-center justify-between font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-[var(--ink-muted)]">
             <span>Estado del Worker</span>
-            <Activity className="h-4 w-4 text-sky-400" />
+            <Activity aria-hidden="true" className="h-3.5 w-3.5 text-[var(--accent-info)]" />
           </div>
-          <div className="mt-1.5 text-xl font-bold text-slate-50 tabular-nums">
+          <div className="mt-1.5 font-mono text-2xl font-bold text-[var(--ink-primary)] tabular-nums">
             {heartbeats.length > 0
               ? `${healthyJobsCount} / ${heartbeats.length} saludables`
               : "Sin ciclos"}
           </div>
-          <div className="mt-1 text-xs text-slate-400">
+          <div className="mt-1 text-xs text-[var(--ink-secondary)]">
             {alertJobsCount > 0 ? (
-              <span className="text-amber-300">
+              <span className="text-[var(--accent-warn-soft)]">
                 {alertJobsCount} tarea(s) con estado parcial o fallido
               </span>
             ) : heartbeats.length > 0 ? (
@@ -84,42 +84,42 @@ export function RetailerStatusPanel({
           </div>
         </div>
 
-        <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-3.5">
-          <div className="flex items-center justify-between text-xs font-medium uppercase tracking-wider text-slate-400">
+        <div className="px-4 py-4 sm:px-6">
+          <div className="flex items-center justify-between font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-[var(--ink-muted)]">
             <span>Último Ciclo Registrado</span>
-            <Clock className="h-4 w-4 text-amber-400" />
+            <Clock aria-hidden="true" className="h-3.5 w-3.5 text-[var(--accent-warn)]" />
           </div>
-          <div className="mt-1.5 text-xl font-bold text-slate-50 tabular-nums">
+          <div className="mt-1.5 font-mono text-2xl font-bold text-[var(--ink-primary)] tabular-nums">
             {formatRelativeIso(latestCycleIso)}
           </div>
-          <div className="mt-1 text-xs text-slate-400 tabular-nums">
+          <div className="mt-1 font-mono text-xs text-[var(--ink-muted)] tabular-nums">
             {totalCycles} ciclos acumulados entre {heartbeats.length} tarea(s)
           </div>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 xl:grid-cols-12">
-        <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 xl:col-span-6">
-          <div className="mb-3 flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2 text-sm font-semibold text-slate-100">
-              <Store className="h-4 w-4 text-emerald-400" />
+      <div className="grid grid-cols-1 divide-y divide-[var(--seam)] xl:grid-cols-12 xl:divide-x xl:divide-y-0">
+        <div className="xl:col-span-6">
+          <div className="flex items-center justify-between border-b border-[var(--seam)] bg-[var(--bg-inset)] px-4 py-3 sm:px-6">
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.06em] text-[var(--ink-primary)]">
+              <Store aria-hidden="true" className="h-3.5 w-3.5 text-[var(--accent-best)]" />
               Conectores de Comercios
             </div>
-            <span className="text-xs text-slate-400 tabular-nums">
+            <span className="font-mono text-xs text-[var(--ink-muted)] tabular-nums">
               {enabledRetailers.length} activos
             </span>
           </div>
-          <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2">
+          <div className="divide-y divide-[var(--seam-subtle)]">
             {retailers.map((retailer) => (
               <div
                 key={retailer.slug}
-                className="flex items-center justify-between gap-2 rounded-lg border border-slate-800/90 bg-slate-950/60 px-3 py-2.5"
+                className="flex items-center justify-between gap-3 px-4 py-3 sm:px-6"
               >
                 <div className="min-w-0">
-                  <div className="truncate text-sm font-medium text-slate-100">
+                  <div className="truncate text-sm font-medium text-[var(--ink-primary)]">
                     {retailer.name}
                   </div>
-                  <div className="truncate text-xs text-slate-400">
+                  <div className="truncate font-mono text-[11px] text-[var(--ink-muted)]">
                     {retailer.primaryRegion} · {retailer.adapterKey} (
                     {retailer.defaultCurrency})
                   </div>
@@ -127,10 +127,10 @@ export function RetailerStatusPanel({
                 <span
                   className={
                     retailer.status === "active"
-                      ? "shrink-0 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-xs font-medium text-emerald-300"
+                      ? "shrink-0 border border-[var(--accent-best)]/35 bg-[var(--bg-best-tint)] px-2 py-0.5 font-mono text-[11px] font-semibold text-[var(--accent-best)]"
                       : retailer.status === "beta"
-                        ? "shrink-0 rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 text-xs font-medium text-amber-300"
-                        : "shrink-0 rounded-full border border-slate-700 bg-slate-800 px-2.5 py-0.5 text-xs font-medium text-slate-400"
+                        ? "shrink-0 border border-[var(--accent-warn)]/35 bg-[var(--bg-warn-tint)] px-2 py-0.5 font-mono text-[11px] font-semibold text-[var(--accent-warn-soft)]"
+                        : "shrink-0 border border-[var(--seam)] bg-[var(--bg-inset)] px-2 py-0.5 font-mono text-[11px] text-[var(--ink-muted)]"
                   }
                 >
                   {RETAILER_STATUS_LABELS[retailer.status] ?? retailer.status}
@@ -140,41 +140,43 @@ export function RetailerStatusPanel({
           </div>
         </div>
 
-        <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 xl:col-span-6">
-          <div className="mb-3 flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2 text-sm font-semibold text-slate-100">
-              <Cpu className="h-4 w-4 text-sky-400" />
+        <div className="xl:col-span-6">
+          <div className="flex items-center justify-between border-b border-[var(--seam)] bg-[var(--bg-inset)] px-4 py-3 sm:px-6">
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.06em] text-[var(--ink-primary)]">
+              <Cpu aria-hidden="true" className="h-3.5 w-3.5 text-[var(--accent-info)]" />
               Tareas del Worker y Estado
             </div>
-            <span className="text-xs text-slate-400 tabular-nums">
+            <span className="font-mono text-xs text-[var(--ink-muted)] tabular-nums">
               {heartbeats.length} tareas
             </span>
           </div>
           {heartbeats.length === 0 ? (
-            <div className="rounded-lg border border-dashed border-slate-800 p-4 text-xs text-slate-400">
+            <div className="px-4 py-6 text-xs text-[var(--ink-muted)] sm:px-6">
               Aún no hay ciclos registrados. Ejecuta{" "}
-              <code className="text-emerald-300">pnpm worker:once</code> o{" "}
-              <code className="text-emerald-300">pnpm worker</code> para iniciar
-              la ingesta.
+              <code className="font-mono text-[var(--accent-best)]">
+                pnpm worker:once
+              </code>{" "}
+              o{" "}
+              <code className="font-mono text-[var(--accent-best)]">
+                pnpm worker
+              </code>{" "}
+              para iniciar la ingesta.
             </div>
           ) : (
-            <div className="grid grid-cols-1 gap-2.5 2xl:grid-cols-2">
+            <div className="divide-y divide-[var(--seam-subtle)]">
               {heartbeats.map((hb) => {
                 const rawStatus = hb.isExecuting
                   ? "running"
                   : hb.lastCycleStatus;
                 const statusLabel = JOB_STATUS_LABELS[rawStatus] ?? rawStatus;
                 return (
-                  <div
-                    key={hb.jobName}
-                    className="rounded-lg border border-slate-800/90 bg-slate-950/60 px-3 py-2.5"
-                  >
-                    <div className="flex items-center justify-between gap-2">
+                  <div key={hb.jobName} className="px-4 py-3 sm:px-6">
+                    <div className="flex items-center justify-between gap-3">
                       <div className="min-w-0">
-                        <div className="truncate text-sm font-medium text-slate-100">
+                        <div className="truncate text-sm font-medium text-[var(--ink-primary)]">
                           {JOB_DISPLAY_NAMES[hb.jobName] ?? hb.jobName}
                         </div>
-                        <div className="text-xs text-slate-400 tabular-nums">
+                        <div className="font-mono text-[11px] text-[var(--ink-muted)] tabular-nums">
                           Último ciclo: {formatRelativeIso(hb.lastCycleAt)} ·
                           Ciclos: {hb.cycleCount}
                         </div>
@@ -182,20 +184,20 @@ export function RetailerStatusPanel({
                       <span
                         className={
                           rawStatus === "completed"
-                            ? "shrink-0 rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-xs text-emerald-300"
+                            ? "shrink-0 border border-[var(--accent-best)]/35 bg-[var(--bg-best-tint)] px-2 py-0.5 font-mono text-[11px] text-[var(--accent-best)]"
                             : rawStatus === "partial" ||
                                 rawStatus === "running"
-                              ? "shrink-0 rounded-md border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-xs text-amber-300"
+                              ? "shrink-0 border border-[var(--accent-warn)]/35 bg-[var(--bg-warn-tint)] px-2 py-0.5 font-mono text-[11px] text-[var(--accent-warn-soft)]"
                               : rawStatus === "failed"
-                                ? "shrink-0 rounded-md border border-rose-500/30 bg-rose-500/10 px-2 py-0.5 text-xs text-rose-300"
-                                : "shrink-0 rounded-md border border-slate-700 bg-slate-800 px-2 py-0.5 text-xs text-slate-300"
+                                ? "shrink-0 border border-[var(--accent-danger)]/35 bg-[var(--bg-danger-tint)] px-2 py-0.5 font-mono text-[11px] text-[var(--accent-danger)]"
+                                : "shrink-0 border border-[var(--seam)] bg-[var(--bg-inset)] px-2 py-0.5 font-mono text-[11px] text-[var(--ink-secondary)]"
                         }
                       >
                         {statusLabel}
                       </span>
                     </div>
                     {hb.lastError && (
-                      <p className="mt-1.5 truncate text-[11px] text-rose-300">
+                      <p className="mt-1.5 truncate font-mono text-[11px] text-[var(--accent-danger)]">
                         Error: {hb.lastError}
                       </p>
                     )}

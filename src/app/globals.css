@@ -1,5 +1,41 @@
 @import "tailwindcss";
 
+@theme inline {
+  --font-sans: var(--font-manrope), -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo,
+    monospace;
+}
+
+:root {
+  --bg-ground: #0e1012;
+  --bg-panel: #14171a;
+  --bg-elevated: #1a1e23;
+  --bg-inset: #111316;
+  --bg-warn-tint: #1b160f;
+  --bg-danger-tint: #1d1315;
+  --bg-best-tint: rgba(52, 211, 153, 0.08);
+  --bg-info-tint: rgba(96, 165, 250, 0.09);
+
+  --seam: #262b31;
+  --seam-subtle: #1d2127;
+  --seam-strong: #373f49;
+
+  --ink-primary: #edf0f4;
+  --ink-secondary: #a1aab5;
+  --ink-muted: #848e9b;
+
+  --accent-best: #34d399;
+  --accent-best-strong: #10b981;
+  --accent-warn: #f59e0b;
+  --accent-warn-soft: #fcd34d;
+  --accent-danger: #f87171;
+  --accent-info: #60a5fa;
+  --accent-series-alt: #a78bfa;
+
+  color-scheme: dark;
+}
+
 @layer base {
   button:not(:disabled),
   [role="button"]:not([aria-disabled="true"]),
@@ -7,18 +43,78 @@
   summary {
     cursor: pointer;
   }
+
+  ::selection {
+    background-color: rgba(52, 211, 153, 0.24);
+    color: var(--ink-primary);
+  }
+
+  input,
+  textarea,
+  select {
+    caret-color: var(--accent-best);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-best);
+    outline-offset: 2px;
+  }
+
+  a {
+    text-underline-offset: 3px;
+  }
+}
+
+html {
+  scrollbar-color: var(--seam-strong) var(--bg-ground);
+  scrollbar-width: thin;
 }
 
 body {
-  background-color: #020617;
-  color: #f1f5f9;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
-    Arial, sans-serif;
+  background-color: var(--bg-ground);
+  color: var(--ink-primary);
   margin: 0;
   padding: 0;
   min-height: 100vh;
 }
 
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-ground);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--seam);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--seam-strong);
+}
+
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+.graphite-dot-matrix {
+  background-image: radial-gradient(
+    rgba(237, 240, 244, 0.045) 1px,
+    transparent 1px
+  );
+  background-size: 16px 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

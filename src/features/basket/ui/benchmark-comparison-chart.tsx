@@ -61,33 +61,37 @@ export function BenchmarkComparisonChart({
   }
 
   return (
-    <div className="flex h-full flex-col rounded-xl border border-slate-800 bg-slate-900/60 p-4">
-      <div className="mb-3 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h2 className="text-sm font-semibold text-slate-100">
-            Referencias Institucionales vs. Canasta Harpy Radar
-          </h2>
-          <p className="text-xs text-slate-400">
-            Canasta alimentaria mensual de referencia (CENDAS-FVM 60 productos,
-            OVF USD) frente a nuestra canasta curada de {totalCount} productos (
-            {coveredCount}/{totalCount} cubiertos).
-          </p>
-        </div>
+    <div className="flex h-full flex-col bg-[var(--bg-panel)] p-5 sm:p-6">
+      <div className="mb-4">
+        <h2 className="text-sm font-semibold text-[var(--ink-primary)]">
+          Referencias Institucionales vs. Canasta Harpy Radar
+        </h2>
+        <p className="mt-1 max-w-[68ch] text-xs text-[var(--ink-secondary)]">
+          Canasta alimentaria mensual de referencia (CENDAS-FVM 60 productos,
+          OVF USD) frente a nuestra canasta curada de {totalCount} productos (
+          {coveredCount}/{totalCount} cubiertos).
+        </p>
       </div>
 
       <div className="h-80 w-full">
         {data.length === 0 ? (
-          <div className="flex h-full items-center justify-center text-xs text-slate-500">
+          <div className="flex h-full items-center justify-center border border-dashed border-[var(--seam)] font-mono text-xs text-[var(--ink-muted)]">
             Aún no hay referencias institucionales cargadas.
           </div>
         ) : (
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={data}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
-              <XAxis dataKey="period" stroke="#94a3b8" fontSize={12} />
+              <CartesianGrid strokeDasharray="3 3" stroke="#22272e" />
+              <XAxis
+                dataKey="period"
+                stroke="#848e9b"
+                fontSize={11}
+                tickLine={false}
+              />
               <YAxis
-                stroke="#94a3b8"
-                fontSize={12}
+                stroke="#848e9b"
+                fontSize={11}
+                tickLine={false}
                 tickFormatter={(v) => `$${v}`}
               />
               <Tooltip
@@ -97,36 +101,37 @@ export function BenchmarkComparisonChart({
                     : String(value ?? "—")
                 }
                 contentStyle={{
-                  backgroundColor: "#0f172a",
-                  borderColor: "#334155",
-                  borderRadius: "8px",
-                  color: "#f8fafc",
+                  backgroundColor: "#14171a",
+                  borderColor: "#373f49",
+                  borderRadius: "2px",
+                  color: "#edf0f4",
+                  fontSize: "12px",
                 }}
               />
-              <Legend />
+              <Legend wrapperStyle={{ fontSize: "12px", color: "#a1aab5" }} />
               <Bar
                 dataKey="cendasUsd"
                 name="CENDAS-FVM (USD)"
-                fill="#38bdf8"
-                radius={[4, 4, 0, 0]}
+                fill="#60a5fa"
+                radius={[2, 2, 0, 0]}
               />
               <Bar
                 dataKey="ovfUsd"
                 name="OVF (USD)"
                 fill="#f59e0b"
-                radius={[4, 4, 0, 0]}
+                radius={[2, 2, 0, 0]}
               />
               <Bar
                 dataKey="harpyUsd"
                 name="Harpy Mínimo (BCV)"
-                fill="#10b981"
-                radius={[4, 4, 0, 0]}
+                fill="#34d399"
+                radius={[2, 2, 0, 0]}
               />
               <Bar
                 dataKey="harpyAvgUsd"
                 name="Harpy Promedio (BCV)"
-                fill="#818cf8"
-                radius={[4, 4, 0, 0]}
+                fill="#a78bfa"
+                radius={[2, 2, 0, 0]}
               />
             </BarChart>
           </ResponsiveContainer>

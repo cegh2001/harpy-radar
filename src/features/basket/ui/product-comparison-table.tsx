@@ -19,6 +19,7 @@ import {
   type DisplayUnitMeta,
 } from "./formatters";
 import { ProductAlternativesRow } from "./product-alternatives-row";
+import { ProductComparisonMobile } from "./product-comparison-mobile";
 import {
   formatComparisonPackageValue,
   formatComparisonUnitValue,
@@ -48,33 +49,41 @@ export function ProductComparisonTable({
   onToggleChain,
 }: ProductComparisonTableProps) {
   return (
-    <section className="overflow-hidden rounded-xl border border-slate-800 bg-slate-900/60">
-      <div className="border-b border-slate-800 px-4 py-3 text-sm font-semibold text-slate-100">
+    <section className="border-b border-[var(--seam)] bg-[var(--bg-panel)]">
+      <div className="border-b border-[var(--seam)] bg-[var(--bg-inset)] px-4 py-3 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--ink-secondary)] sm:px-6">
         Comparación por cadena
         {activePresentationLabel
           ? ` · Presentación ${activePresentationLabel}`
           : ""}
       </div>
       {retailers.length === 0 ? (
-        <div className="p-6 text-sm text-slate-400">
+        <div className="px-4 py-8 text-sm text-[var(--ink-muted)] sm:px-6">
           Aún no hay observaciones registradas para este filtro.
         </div>
       ) : (
-        <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-slate-800 text-left text-sm">
-            <thead className="bg-slate-900/90 text-xs uppercase text-slate-400">
+        <>
+          <ProductComparisonMobile
+            retailers={retailers}
+            currencyMode={currencyMode}
+            unitMeta={unitMeta}
+            expandedChains={expandedChains}
+            onToggleChain={onToggleChain}
+          />
+          <div className="hidden overflow-x-auto md:block">
+          <table className="min-w-full divide-y divide-[var(--seam)] text-left text-sm">
+            <thead className="bg-[var(--bg-inset)] font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--ink-muted)]">
               <tr>
-                <th className="px-4 py-2.5">Cadena</th>
-                <th className="px-4 py-2.5">Producto detectado</th>
-                <th className="px-4 py-2.5 text-center">Estado</th>
-                <th className="px-4 py-2.5 text-right">Presentación</th>
-                <th className="px-4 py-2.5 text-right">Precio empaque</th>
-                <th className="px-4 py-2.5 text-right">Unitario</th>
-                <th className="px-4 py-2.5 text-right">vs. Mejor</th>
-                <th className="px-4 py-2.5 text-right">Observado</th>
+                <th className="px-4 py-3 sm:pl-6">Cadena</th>
+                <th className="px-3 py-3">Producto detectado</th>
+                <th className="px-3 py-3 text-center">Estado</th>
+                <th className="px-3 py-3 text-right">Presentación</th>
+                <th className="px-3 py-3 text-right">Precio empaque</th>
+                <th className="px-3 py-3 text-right">Unitario</th>
+                <th className="px-3 py-3 text-right">vs. Mejor</th>
+                <th className="px-4 py-3 text-right sm:pr-6">Observado</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/70">
+            <tbody className="divide-y divide-[var(--seam-subtle)]">
               {retailers.map((obs) => {
                 const isExpanded = Boolean(expandedChains[obs.retailerSlug]);
                 const hasAlts = obs.alternatives.length > 0;
@@ -99,22 +108,22 @@ export function ProductComparisonTable({
 
                 return (
                   <Fragment key={obs.retailerSlug}>
-                    <tr className="transition-colors hover:bg-slate-800/30">
-                      <td className="px-4 py-3">
-                        <div className="font-medium text-slate-100">
+                    <tr className="transition-colors hover:bg-[var(--bg-elevated)]">
+                      <td className="px-4 py-3 sm:pl-6">
+                        <div className="font-semibold text-[var(--ink-primary)]">
                           {obs.retailerName}
                         </div>
-                        <div className="text-xs text-slate-400">
+                        <div className="font-mono text-[11px] text-[var(--ink-muted)]">
                           {obs.region}
                         </div>
                       </td>
-                      <td className="px-4 py-3 text-slate-200">
+                      <td className="px-3 py-3 text-[var(--ink-primary)]">
                         <div className="flex flex-wrap items-center gap-1.5">
                           <span>{obs.rawTitle}</span>
                           {obs.productTier && (
                             <span
                               title={obs.arbitrationReason ?? undefined}
-                              className="rounded-full border border-sky-500/30 bg-sky-500/10 px-2 py-0.5 text-[11px] font-medium text-sky-300"
+                              className="border border-[var(--accent-info)]/35 bg-[var(--bg-info-tint)] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[var(--accent-info)]"
                             >
                               {TIER_LABELS[obs.productTier]}
                             </span>
@@ -128,8 +137,8 @@ export function ProductComparisonTable({
                               }
                               className={
                                 obs.outlierStatus === "low_outlier"
-                                  ? "rounded-full border border-rose-500/40 bg-rose-500/10 px-2 py-0.5 text-[11px] font-medium text-rose-300"
-                                  : "rounded-full border border-amber-500/40 bg-amber-500/10 px-2 py-0.5 text-[11px] font-medium text-amber-300"
+                                  ? "border border-[var(--accent-danger)]/40 bg-[var(--bg-danger-tint)] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[var(--accent-danger)]"
+                                  : "border border-[var(--accent-warn)]/40 bg-[var(--bg-warn-tint)] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[var(--accent-warn-soft)]"
                               }
                             >
                               {obs.outlierStatus === "low_outlier"
@@ -142,10 +151,13 @@ export function ProductComparisonTable({
                               href={obs.productUrl}
                               target="_blank"
                               rel="noreferrer"
-                              className="shrink-0 text-slate-400 hover:text-emerald-300"
+                              className="shrink-0 text-[var(--ink-muted)] hover:text-[var(--accent-best)]"
                               aria-label={`Abrir ficha en ${obs.retailerName}`}
                             >
-                              <ExternalLink className="h-3.5 w-3.5" />
+                              <ExternalLink
+                                aria-hidden="true"
+                                className="h-3.5 w-3.5"
+                              />
                             </a>
                           )}
                         </div>
@@ -154,50 +166,62 @@ export function ProductComparisonTable({
                             type="button"
                             aria-expanded={isExpanded}
                             onClick={() => onToggleChain(obs.retailerSlug)}
-                            className="mt-1 inline-flex items-center gap-1 rounded border border-slate-700/80 bg-slate-800/70 px-2 py-0.5 text-[11px] font-medium text-slate-300 transition hover:border-emerald-500/40 hover:text-emerald-300"
+                            className="mt-1.5 inline-flex items-center gap-1 border border-[var(--seam)] bg-[var(--bg-inset)] px-2 py-0.5 font-mono text-[10px] font-medium text-[var(--ink-secondary)] transition-colors hover:border-[var(--accent-best)] hover:text-[var(--accent-best)]"
                           >
                             Mejor de {obs.matchedSkuCount} opciones
                             {isExpanded ? (
-                              <ChevronUp className="h-3 w-3" />
+                              <ChevronUp
+                                aria-hidden="true"
+                                className="h-3 w-3"
+                              />
                             ) : (
-                              <ChevronDown className="h-3 w-3" />
+                              <ChevronDown
+                                aria-hidden="true"
+                                className="h-3 w-3"
+                              />
                             )}
                           </button>
                         )}
                       </td>
-                      <td className="px-4 py-3 text-center whitespace-nowrap">
+                      <td className="px-3 py-3 text-center whitespace-nowrap">
                         {obs.inStock ? (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 text-xs font-medium text-emerald-400">
-                            <CheckCircle2 className="h-3.5 w-3.5" />
+                          <span className="inline-flex items-center gap-1 font-mono text-[11px] font-medium text-[var(--accent-best)]">
+                            <CheckCircle2
+                              aria-hidden="true"
+                              className="h-3.5 w-3.5"
+                            />
                             Disponible
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-rose-500/10 px-2 py-0.5 text-xs font-medium text-rose-400">
-                            <CircleSlash className="h-3.5 w-3.5" />
+                          <span className="inline-flex items-center gap-1 font-mono text-[11px] font-medium text-[var(--accent-danger)]">
+                            <CircleSlash
+                              aria-hidden="true"
+                              className="h-3.5 w-3.5"
+                            />
                             Agotado
                           </span>
                         )}
                       </td>
-                      <td className="px-4 py-3 text-right text-slate-300 tabular-nums whitespace-nowrap">
+                      <td className="px-3 py-3 text-right font-mono text-xs text-[var(--ink-secondary)] tabular-nums whitespace-nowrap">
                         {formatPackageSizeLabel(
                           obs.packageSize,
                           obs.packageUnit
                         )}
                       </td>
-                      <td className="px-4 py-3 text-right text-slate-200 tabular-nums whitespace-nowrap">
+                      <td className="px-3 py-3 text-right font-mono text-[var(--ink-primary)] tabular-nums whitespace-nowrap">
                         <div>{pkgVal}</div>
                         {currencyMode !== "ves" && (
-                          <div className="text-[11px] text-slate-400">
+                          <div className="text-[11px] text-[var(--ink-muted)]">
                             {formatVes(obs.priceVes)}
                           </div>
                         )}
                       </td>
-                      <td className="px-4 py-3 text-right tabular-nums whitespace-nowrap">
-                        <div className="font-semibold text-emerald-300">
+                      <td className="px-3 py-3 text-right font-mono tabular-nums whitespace-nowrap">
+                        <div className="font-bold text-[var(--accent-best)]">
                           {unitVal} / {unitMeta.unitLabel}
                         </div>
                         {unitMeta.isScaledDisplay && (
-                          <div className="text-[11px] text-slate-400">
+                          <div className="text-[11px] text-[var(--ink-muted)]">
                             {formatComparisonUnitValue(
                               obs.normalizedUnitPriceUsd,
                               unitVes,
@@ -209,20 +233,22 @@ export function ProductComparisonTable({
                           </div>
                         )}
                       </td>
-                      <td className="px-4 py-3 text-right tabular-nums whitespace-nowrap">
+                      <td className="px-3 py-3 text-right font-mono tabular-nums whitespace-nowrap">
                         {obs.deltaVsCheapestPct === null ? (
-                          <span className="text-xs text-slate-500">—</span>
+                          <span className="text-xs text-[var(--ink-muted)]">
+                            —
+                          </span>
                         ) : obs.deltaVsCheapestPct <= 0.01 ? (
-                          <span className="rounded-md bg-emerald-500/15 px-2 py-0.5 text-xs font-semibold text-emerald-300">
+                          <span className="border border-[var(--accent-best)]/35 bg-[var(--bg-best-tint)] px-2 py-0.5 text-[11px] font-semibold text-[var(--accent-best)]">
                             Mejor precio
                           </span>
                         ) : (
-                          <span className="rounded-md bg-amber-500/10 px-2 py-0.5 text-xs font-medium text-amber-200">
+                          <span className="border border-[var(--accent-warn)]/35 bg-[var(--bg-warn-tint)] px-2 py-0.5 text-[11px] font-medium text-[var(--accent-warn-soft)]">
                             {formatPct(obs.deltaVsCheapestPct)}
                           </span>
                         )}
                       </td>
-                      <td className="px-4 py-3 text-right text-xs text-slate-400 whitespace-nowrap">
+                      <td className="px-4 py-3 text-right font-mono text-xs text-[var(--ink-muted)] whitespace-nowrap sm:pr-6">
                         {formatRelativeIso(obs.observedAt)}
                       </td>
                     </tr>
@@ -240,7 +266,8 @@ export function ProductComparisonTable({
               })}
             </tbody>
           </table>
-        </div>
+          </div>
+        </>
       )}
     </section>
   );
