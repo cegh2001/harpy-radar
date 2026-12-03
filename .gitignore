@@ -25,3 +25,6 @@ Thumbs.db
 .tokensave/
 .engram/*.db
 .engram/*.db-*
+# Local AI runtime state
+.atl/
+.impeccable/reference/

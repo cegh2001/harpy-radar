@@ -5,7 +5,7 @@ Keep changes bounded to the authorized outcome and preserve unrelated user work.
 
 ## Context And Design
 
-- Load relevant skills from `.agents/skills` contextually. Consult `.atl/skill-registry.md` for skill paths.
+- Load relevant skills from `.github/skills` and `.agents/skills` contextually. Consult `.atl/skill-registry.md` for skill paths.
 - Stay local in `src/features/<feature>` and follow existing `domain`, `application`, `infrastructure`, and `ui` ownership. Do not introduce a new project layout.
 - Keep pure domain logic independent of databases, HTTP providers, and UI. Handlers and worker jobs orchestrate existing use cases rather than duplicate business rules.
 - Inject dependencies at I/O boundaries using explicit parameter objects or constructor injection. Apply SOLID to protect real contracts, not to manufacture speculative abstractions.
